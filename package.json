@@ -1,0 +1,19 @@
+{
+  "name": "grayproof",
+  "version": "1.0.0",
+  "description": "See whether a chart will still make sense when it is printed in black and white, and fix its colors.",
+  "license": "MIT",
+  "author": "Thinuda Weththasingha",
+  "homepage": "https://thinuda-git.github.io/grayproof/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thinuda-GIT/grayproof.git"
+  },
+  "private": true,
+  "bin": {
+    "grayproof": "cli.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

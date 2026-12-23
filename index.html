@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+  <title>grayproof: will your chart survive a black and white printer?</title>
+  <meta name="description" content="Drop in a chart. See which colors will look the same when it is printed in black and white, and download a fixed version.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%23d1495b'/%3E%3Crect x='16' width='16' height='32' fill='%23747474'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <p class="name">grayproof</p>
+    <a href="https://github.com/Thinuda-GIT/grayproof">Source code</a>
+  </header>
+
+  <main>
+    <section class="ask">
+      <div>
+        <h1>Will it still make sense in black and white?</h1>
+        <p class="lead">Check a chart before you print, photocopy or hand it in.</p>
+      </div>
+      <div class="pick">
+        <button type="button" id="choose" class="main">Choose a picture</button>
+        <input type="file" id="file" accept="image/*" hidden>
+        <p class="quiet">Or drop one here, or paste a screenshot with Ctrl+V. Nothing is uploaded.</p>
+      </div>
+    </section>
+
+    <p id="error" role="alert" hidden></p>
+
+    <section class="views" aria-label="Your picture">
+      <figure><figcaption>On screen</figcaption><canvas id="before" role="img"></canvas></figure>
+      <figure><figcaption>Printed in black and white</figcaption><canvas id="gray" role="img" aria-label="The same picture in shades of gray"></canvas></figure>
+    </section>
+
+    <section class="report" id="report" aria-live="polite"></section>
+
+    <section class="fixed" id="fixed" hidden>
+      <h2>A version that works in both</h2>
+      <p>Each color keeps its hue. Only how light or dark it is has changed.</p>
+      <div class="views">
+        <figure><figcaption>On screen</figcaption><canvas id="after" role="img" aria-label="The picture with corrected colors"></canvas></figure>
+        <figure><figcaption>Printed in black and white</figcaption><canvas id="after-gray" role="img" aria-label="The corrected picture in shades of gray"></canvas></figure>
+      </div>
+      <div class="swaps">
+        <table>
+          <thead><tr><th scope="col">Now</th><th scope="col">Change to</th></tr></thead>
+          <tbody id="swaps"></tbody>
+        </table>
+        <div class="actions">
+          <button type="button" id="save" class="main">Download the fixed picture</button>
+          <button type="button" id="copy">Copy the new colors</button>
+          <p class="quiet">Still have the original chart? Change its colors to these for the sharpest result.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
